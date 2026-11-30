@@ -36,7 +36,7 @@ class LoginTest extends AbstractMessageTest
 
         // the identity provider of the tests is on another site, so the browser sends
         // no session cookie with its response
-        unset($_COOKIE[DOKU_SESSION_NAME]);
+        unset($_COOKIE[session_name()]);
     }
 
     /**
@@ -263,7 +263,7 @@ class LoginTest extends AbstractMessageTest
      */
     public function testRefusesUnsolicited()
     {
-        $_COOKIE[DOKU_SESSION_NAME] = 'session1';
+        $_COOKIE[session_name()] = 'session1';
         $_POST['SAMLResponse'] = $this->getResponse();
 
         $ok = (new LoginAuth())->trustExternal('', '', false);
@@ -276,7 +276,7 @@ class LoginTest extends AbstractMessageTest
      */
     public function testAcceptsOwnRequest()
     {
-        $_COOKIE[DOKU_SESSION_NAME] = 'session1';
+        $_COOKIE[session_name()] = 'session1';
         $_SESSION[DOKU_COOKIE]['plugin']['saml']['requestid'] = '_request1';
         $_POST['SAMLResponse'] = $this->getResponse(['inResponseTo' => '_request1']);
 
