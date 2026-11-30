@@ -259,7 +259,7 @@ class auth_plugin_saml extends auth_plugin_authplain
      */
     protected function seesOwnSession()
     {
-        return isset($_COOKIE[DOKU_SESSION_NAME]);
+        return isset($_COOKIE[session_name()]);
     }
 
     /**
